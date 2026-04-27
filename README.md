@@ -1,4 +1,4 @@
-# rdno_gateway
+# rgateway
 
 This is the firmware for a Gateway device that acts as a Bridge for ESP-NOW and the LAN network. 
 It can send and receive data using ESP-NOW and forwards it to a TCP server over LAN.

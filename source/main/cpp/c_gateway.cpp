@@ -1,17 +1,17 @@
-#include "rdno_gateway/c_gateway.h"
+#include "rgateway/c_gateway.h"
 
-#include "rdno_core/c_malloc.h"
-#include "rdno_core/c_gpio.h"
-#include "rdno_core/c_timer.h"
-#include "rdno_core/c_serial.h"
-#include "rdno_core/c_packet.h"
-#include "rdno_core/c_str.h"
-#include "rdno_core/c_system.h"
-#include "rdno_core/c_wire.h"
+#include "rcore/c_malloc.h"
+#include "rcore/c_gpio.h"
+#include "rcore/c_timer.h"
+#include "rcore/c_serial.h"
+#include "rcore/c_packet.h"
+#include "rcore/c_str.h"
+#include "rcore/c_system.h"
+#include "rcore/c_wire.h"
 
-#include "rdno_wifi/c_wifi.h"
-#include "rdno_wifi/c_udp.h"
-#include "rdno_wifi/c_tcp.h"
+#include "rwifi/c_wifi.h"
+#include "rwifi/c_udp.h"
+#include "rwifi/c_tcp.h"
 
 // Fail compilation when the target is different from LILYGO_T_ETH_LITE
 // or not TARGET_ESP32S3.
@@ -33,7 +33,7 @@ namespace ncore
         SERVER_DISCOVERY_PING_NETWORK,
         SERVER_DISCOVERY_WAIT_RESPONSE,
         DISCONNECT_WIFI,
-        CONNECT_ESPNOW,
+        CONNECT_ETHERNET,
     };
     static const char* to_string(EState state)
     {
@@ -204,11 +204,12 @@ namespace ncore
 
                 case DISCONNECT_WIFI:
                     nwifi::disconnect(state);
-                    transition_to(CONNECT_ESPNOW);
+                    transition_to(CONNECT_ETHERNET);
                     break;
 
-                case CONNECT_ESPNOW:
-                    // Initialize ESPNOW
+                case CONNECT_ETHERNET:
+                    // Initialize ETHERNET adapter here
+                    nserial::print("Connecting to ETHERNET/LAN...\n");
                     break;
             }
         }

@@ -1,19 +1,19 @@
-package rdno_gateway
+package rgateway
 
 import (
 	denv "github.com/jurgen-kluft/ccode/denv"
-	rdno_espnow "github.com/jurgen-kluft/rdno_espnow/package"
-	rdno_wifi "github.com/jurgen-kluft/rdno_wifi/package"
+	respnow "github.com/jurgen-kluft/respnow/package"
+	rwifi "github.com/jurgen-kluft/rwifi/package"
 )
 
 const (
 	repo_path = "github.com\\jurgen-kluft"
-	repo_name = "rdno_gateway"
+	repo_name = "rgateway"
 )
 
 func GetPackage() *denv.Package {
-	espnowpkg := rdno_espnow.GetPackage()
-	wifipkg := rdno_wifi.GetPackage()
+	espnowpkg := respnow.GetPackage()
+	wifipkg := rwifi.GetPackage()
 
 	mainpkg := denv.NewPackage(repo_path, repo_name)
 	mainpkg.AddPackage(espnowpkg)

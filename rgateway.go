@@ -2,7 +2,7 @@ package main
 
 import (
 	ccode "github.com/jurgen-kluft/ccode"
-	cpkg "github.com/jurgen-kluft/rdno_gateway/package"
+	cpkg "github.com/jurgen-kluft/rgateway/package"
 )
 
 func main() {
