@@ -1,7 +1,7 @@
 package rgateway
 
 import (
-	denv "github.com/jurgen-kluft/ccode/denv"
+	denv "github.com/jurgen-kluft/go-ide/denv"
 	respnow "github.com/jurgen-kluft/respnow/package"
 	rwifi "github.com/jurgen-kluft/rwifi/package"
 )
